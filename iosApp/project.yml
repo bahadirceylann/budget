@@ -1,0 +1,73 @@
+# Xcode projesi bu dosyadan üretilir: cd iosApp && xcodegen
+name: Budget
+options:
+  bundleIdPrefix: tr.kisiselerp
+  deploymentTarget:
+    iOS: "17.0"
+# Sürüm ve derleme numarası tek kaynaktan: ../version.xcconfig
+configFiles:
+  Debug: ../version.xcconfig
+  Release: ../version.xcconfig
+settings:
+  base:
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    SWIFT_VERSION: "5.0"
+targets:
+  Budget:
+    type: application
+    platform: iOS
+    sources: [iosApp]
+    info:
+      path: iosApp/Info.plist
+      properties:
+        CFBundleDisplayName: Budget
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        UILaunchScreen: {}
+        CADisableMinimumFrameDurationOnPhone: true
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        "UISupportedInterfaceOrientations~ipad": [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        # Şifreleme yalnızca Apple'ın kendi kitaplıklarıyla (CryptoKit, CommonCrypto, Veri Koruması): muaf
+        ITSAppUsesNonExemptEncryption: false
+        # Uygulama kilidi (Ayarlar › Gizlilik ve güvenlik › Uygulama kilidi)
+        NSFaceIDUsageDescription: Budget kilidini Face ID ile açmak için.
+        # Alınan yedekler Dosyalar › Bu iPhone'da › Budget klasöründe görünür
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: false
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: tr.kisiselerp.erpyedek
+            UTTypeDescription: Budget yedeği
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [erpyedek]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Budget yedeği
+            LSHandlerRank: Owner
+            LSItemContentTypes: [tr.kisiselerp.erpyedek]
+          - CFBundleTypeName: CSV
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.comma-separated-values-text]
+          - CFBundleTypeName: PDF
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.adobe.pdf]
+          - CFBundleTypeName: Excel
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [org.openxmlformats.spreadsheetml.sheet, com.microsoft.excel.xls]
+          - CFBundleTypeName: Görüntü
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.image]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tr.kisiselerp.app
+        FRAMEWORK_SEARCH_PATHS: ["$(SRCROOT)/../app/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"]
+        OTHER_LDFLAGS: ["-framework", "BudgetApp"]
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        DEVELOPMENT_TEAM: 7N4VC4W34V
+        CODE_SIGN_STYLE: Automatic
+    preBuildScripts:
+      - name: Kotlin ortak kodu derle
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :app:embedAndSignAppleFrameworkForXcode

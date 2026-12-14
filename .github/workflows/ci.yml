@@ -1,0 +1,55 @@
+# Her push ve pull request'te: JVM ve masaüstü testleri, iOS simülatöründe ortak testler, Android derlemesi.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  jvm-desktop:
+    name: JVM + masaüstü testleri
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      # gradle.properties yerel Mac'teki JDK yolunu gösterir; CI kendi JDK'sını (setup-java) kullansın
+      - run: sed -i.bak '/^org.gradle.java.home=/d' gradle.properties
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :core:jvmTest :app:desktopTest --stacktrace
+
+  ios:
+    name: iOS simülatöründe ortak testler
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      # gradle.properties yerel Mac'teki JDK yolunu gösterir; CI kendi JDK'sını (setup-java) kullansın
+      - run: sed -i.bak '/^org.gradle.java.home=/d' gradle.properties
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :core:iosSimulatorArm64Test :app:compileKotlinIosSimulatorArm64 --stacktrace
+
+  android:
+    name: Android derlemesi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      # gradle.properties yerel Mac'teki JDK yolunu gösterir; CI kendi JDK'sını (setup-java) kullansın
+      - run: sed -i.bak '/^org.gradle.java.home=/d' gradle.properties
+      - uses: gradle/actions/setup-gradle@v4
+      # Ubuntu makinesinde Android SDK kurulu (ANDROID_HOME); eksik platform paketlerini Gradle indirir
+      - run: ./gradlew :androidApp:assembleDebug --stacktrace

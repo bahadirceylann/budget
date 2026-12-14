@@ -1,0 +1,60 @@
+-- Sürüm 4 → 5: alt tablolar üst kayda yabancı anahtarla bağlanır (silinince birlikte silinir).
+-- SQLite sütun kısıtı eklemeye izin vermediği için tablolar yeniden kurulur; sahipsiz satırlar atılır.
+CREATE TABLE card_transaction_v5 (
+    statement_id TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    description TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    type TEXT NOT NULL,
+    installment_current INTEGER,
+    installment_total INTEGER,
+    installment_amount INTEGER,
+    foreign_amount TEXT,
+    foreign_currency TEXT,
+    bank_category TEXT,
+    reward INTEGER,
+    PRIMARY KEY (statement_id, seq),
+    FOREIGN KEY (statement_id) REFERENCES card_statement(id) ON DELETE CASCADE
+);
+INSERT INTO card_transaction_v5 (statement_id, seq, date, description, amount, type, installment_current, installment_total, installment_amount, foreign_amount, foreign_currency, bank_category, reward)
+    SELECT statement_id, seq, date, description, amount, type, installment_current, installment_total, installment_amount, foreign_amount, foreign_currency, bank_category, reward FROM card_transaction WHERE statement_id IN (SELECT id FROM card_statement);
+DROP TABLE card_transaction;
+ALTER TABLE card_transaction_v5 RENAME TO card_transaction;
+CREATE TABLE subscription_price_v5 (
+    subscription_id TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    PRIMARY KEY (subscription_id, seq),
+    FOREIGN KEY (subscription_id) REFERENCES subscription(id) ON DELETE CASCADE
+);
+INSERT INTO subscription_price_v5 (subscription_id, seq, date, amount)
+    SELECT subscription_id, seq, date, amount FROM subscription_price WHERE subscription_id IN (SELECT id FROM subscription);
+DROP TABLE subscription_price;
+ALTER TABLE subscription_price_v5 RENAME TO subscription_price;
+CREATE TABLE bill_participant_v5 (
+    bill_id TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    person_id TEXT NOT NULL,
+    value INTEGER NOT NULL,
+    PRIMARY KEY (bill_id, seq),
+    FOREIGN KEY (bill_id) REFERENCES bill(id) ON DELETE CASCADE
+);
+INSERT INTO bill_participant_v5 (bill_id, seq, person_id, value)
+    SELECT bill_id, seq, person_id, value FROM bill_participant WHERE bill_id IN (SELECT id FROM bill);
+DROP TABLE bill_participant;
+ALTER TABLE bill_participant_v5 RENAME TO bill_participant;
+CREATE TABLE goal_deposit_v5 (
+    goal_id TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    PRIMARY KEY (goal_id, seq),
+    FOREIGN KEY (goal_id) REFERENCES purchase_goal(id) ON DELETE CASCADE
+);
+INSERT INTO goal_deposit_v5 (goal_id, seq, date, amount)
+    SELECT goal_id, seq, date, amount FROM goal_deposit WHERE goal_id IN (SELECT id FROM purchase_goal);
+DROP TABLE goal_deposit;
+ALTER TABLE goal_deposit_v5 RENAME TO goal_deposit;
+CREATE INDEX card_transaction_date ON card_transaction(date);

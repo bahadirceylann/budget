@@ -1,0 +1,84 @@
+-- Kredi kartı ekstreleri. Ham metin de saklanır: okuyucu iyileştiğinde ekstreler yeniden ayrıştırılabilir.
+CREATE TABLE card_statement (
+    id TEXT NOT NULL PRIMARY KEY,           -- BANKA-son4-kesimtarihi
+    bank TEXT NOT NULL,
+    card_last4 TEXT NOT NULL,
+    statement_date TEXT NOT NULL,
+    due_date TEXT NOT NULL,
+    total_debt INTEGER NOT NULL,
+    minimum_payment INTEGER NOT NULL,
+    previous_balance INTEGER NOT NULL,
+    credit_limit INTEGER,
+    available_limit INTEGER,
+    next_statement_date TEXT,
+    next_due_date TEXT,
+    rate_purchase REAL,
+    rate_cash REAL,
+    rate_purchase_late REAL,
+    rate_cash_late REAL,
+    minimum_rate REAL,
+    monthly_installment_total INTEGER,
+    remaining_installment_total INTEGER,
+    raw_text TEXT NOT NULL,
+    parser_version INTEGER NOT NULL,
+    imported_at TEXT NOT NULL
+);
+
+CREATE TABLE card_transaction (
+    statement_id TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    description TEXT NOT NULL,
+    amount INTEGER NOT NULL,                -- kuruş; pozitif = borç artışı
+    type TEXT NOT NULL,
+    installment_current INTEGER,
+    installment_total INTEGER,
+    installment_amount INTEGER,
+    foreign_amount TEXT,
+    foreign_currency TEXT,
+    bank_category TEXT,
+    reward INTEGER,
+    PRIMARY KEY (statement_id, seq),
+    FOREIGN KEY (statement_id) REFERENCES card_statement(id) ON DELETE CASCADE
+);
+
+CREATE INDEX card_transaction_date ON card_transaction(date);
+
+allStatements:
+SELECT * FROM card_statement ORDER BY statement_date;
+
+transactionsOf:
+SELECT * FROM card_transaction WHERE statement_id = ? ORDER BY seq;
+
+allTransactions:
+SELECT * FROM card_transaction ORDER BY statement_id, seq;
+
+upsertStatement:
+INSERT OR REPLACE INTO card_statement VALUES ?;
+
+insertTransaction:
+INSERT INTO card_transaction VALUES ?;
+
+deleteTransactionsOf:
+DELETE FROM card_transaction WHERE statement_id = ?;
+
+deleteStatement:
+DELETE FROM card_statement WHERE id = ?;
+
+countStatements:
+SELECT count(*) FROM card_statement;
+
+statementInfo:
+SELECT id, imported_at, parser_version FROM card_statement;
+
+rawTextOf:
+SELECT raw_text FROM card_statement WHERE id = ?;
+
+allRawTexts:
+SELECT raw_text, imported_at FROM card_statement ORDER BY statement_date;
+
+clearTransactions:
+DELETE FROM card_transaction;
+
+clearStatements:
+DELETE FROM card_statement;

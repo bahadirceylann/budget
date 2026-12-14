@@ -1,0 +1,7 @@
+// Budget sürümü: tek kaynak. Sürüm yükseltirken yalnızca burası değişir.
+// Xcode (iosApp/project.yml) bu dosyayı ayar dosyası olarak okur; Gradle buradan uygulama içindeki
+// APP_VERSION / APP_BUILD sabitlerini, Mac ve Android paket sürümlerini üretir.
+// MARKETING_VERSION: kullanıcının gördüğü sürüm. CURRENT_PROJECT_VERSION: derleme numarası
+// (TestFlight'a her yüklemede bir artırılır).
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 9

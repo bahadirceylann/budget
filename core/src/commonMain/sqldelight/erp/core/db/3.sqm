@@ -1,0 +1,65 @@
+-- Sürüm 3 → 4: Varlıklarım ve alışveriş listesi tabloları; kart ödemesinin yapıldığı hesap.
+CREATE TABLE bank_account (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    bank TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    currency TEXT NOT NULL,
+    balance INTEGER NOT NULL,
+    updated_at TEXT NOT NULL,
+    note TEXT NOT NULL,
+    position INTEGER NOT NULL
+);
+CREATE TABLE holding (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    quantity REAL NOT NULL,
+    cost INTEGER NOT NULL,
+    price INTEGER NOT NULL,
+    updated_at TEXT NOT NULL,
+    account_id TEXT,
+    note TEXT NOT NULL,
+    position INTEGER NOT NULL
+);
+CREATE TABLE cash_entry (
+    id TEXT NOT NULL PRIMARY KEY,
+    date TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    note TEXT NOT NULL,
+    category TEXT,
+    position INTEGER NOT NULL
+);
+CREATE TABLE sale_item (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    expected INTEGER NOT NULL,
+    minimum INTEGER,
+    location TEXT NOT NULL,
+    status TEXT NOT NULL,
+    added_at TEXT NOT NULL,
+    sold_at TEXT,
+    sold_price INTEGER,
+    goal_id TEXT,
+    note TEXT NOT NULL,
+    position INTEGER NOT NULL
+);
+CREATE TABLE shopping_item (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    quantity TEXT NOT NULL,
+    price INTEGER,
+    done INTEGER NOT NULL,
+    position INTEGER NOT NULL
+);
+CREATE TABLE shopping_history (
+    name TEXT NOT NULL PRIMARY KEY,
+    count INTEGER NOT NULL
+);
+CREATE TABLE net_worth_snapshot (
+    month TEXT NOT NULL PRIMARY KEY,
+    assets INTEGER NOT NULL,
+    debts INTEGER NOT NULL
+);
+ALTER TABLE card_payment ADD COLUMN account_id TEXT;

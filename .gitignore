@@ -1,0 +1,21 @@
+.gradle/
+build/
+.idea/
+*.iml
+local.properties
+.DS_Store
+# Gerçek ekstreler asla repoya girmez
+private/
+*.pdf
+!core/src/jvmTest/resources/fixtures/*.pdf
+.kotlin/
+
+# iOS: Xcode projesi iosApp/project.yml'den üretilir
+iosApp/*.xcodeproj
+iosApp/build/
+xcuserdata/
+
+# Android dağıtım imza anahtarı asla repoya girmez
+*.jks
+*.keystore
+keystore.properties

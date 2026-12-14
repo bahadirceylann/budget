@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>StringsTable</key>
+	<string>Root</string>
+	<key>PreferenceSpecifiers</key>
+	<array>
+		<dict>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+			<key>Title</key>
+			<string>Görünüm</string>
+			<key>FooterText</key>
+			<string>Değişiklikler uygulamaya döndüğünüzde uygulanır.</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Title</key>
+			<string>Dil</string>
+			<key>Key</key>
+			<string>language</string>
+			<key>DefaultValue</key>
+			<string>tr</string>
+			<key>Titles</key>
+			<array>
+				<string>Türkçe</string>
+				<string>English</string>
+			</array>
+			<key>Values</key>
+			<array>
+				<string>tr</string>
+				<string>en</string>
+			</array>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Title</key>
+			<string>Tema</string>
+			<key>Key</key>
+			<string>theme</string>
+			<key>DefaultValue</key>
+			<string>SYSTEM</string>
+			<key>Titles</key>
+			<array>
+				<string>Sistem</string>
+				<string>Açık</string>
+				<string>Koyu</string>
+			</array>
+			<key>Values</key>
+			<array>
+				<string>SYSTEM</string>
+				<string>LIGHT</string>
+				<string>DARK</string>
+			</array>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>Tutarları gizle</string>
+			<key>Key</key>
+			<string>hide_amounts</string>
+			<key>DefaultValue</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+			<key>Title</key>
+			<string>Hakkında</string>
+			<key>FooterText</key>
+			<string>Budget internete bağlanmaz. Tüm veriler yalnızca bu iPhone'da, şifreli olarak saklanır.</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSTitleValueSpecifier</string>
+			<key>Title</key>
+			<string>Sürüm</string>
+			<key>Key</key>
+			<string>version</string>
+			<key>DefaultValue</key>
+			<string></string>
+		</dict>
+	</array>
+</dict>
+</plist>

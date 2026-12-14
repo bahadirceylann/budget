@@ -1,0 +1,60 @@
+-- Bütçe planlama: gelirler, kategori limitleri ve öğrenilen kurallar, işlem notları, kart ödemeleri.
+CREATE TABLE income (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    day INTEGER NOT NULL,
+    active INTEGER NOT NULL,
+    note TEXT NOT NULL
+);
+
+CREATE TABLE budget_limit (
+    category TEXT NOT NULL PRIMARY KEY,
+    amount INTEGER NOT NULL
+);
+
+CREATE TABLE category_rule (
+    merchant TEXT NOT NULL PRIMARY KEY,
+    category TEXT NOT NULL
+);
+
+CREATE TABLE merchant_alias (
+    merchant TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE tx_note (
+    tx_key TEXT NOT NULL PRIMARY KEY,
+    note TEXT NOT NULL,
+    tags TEXT NOT NULL
+);
+
+CREATE TABLE card_payment (
+    id TEXT NOT NULL PRIMARY KEY,
+    card_key TEXT NOT NULL,
+    statement_date TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    account_id TEXT
+);
+
+allIncomes: SELECT * FROM income;
+allBudgetLimits: SELECT * FROM budget_limit;
+allCategoryRules: SELECT * FROM category_rule;
+allMerchantAliases: SELECT * FROM merchant_alias;
+allTxNotes: SELECT * FROM tx_note;
+allCardPayments: SELECT * FROM card_payment ORDER BY date;
+
+insertIncome: INSERT INTO income VALUES ?;
+insertBudgetLimit: INSERT INTO budget_limit VALUES ?;
+insertCategoryRule: INSERT INTO category_rule VALUES ?;
+insertMerchantAlias: INSERT INTO merchant_alias VALUES ?;
+insertTxNote: INSERT INTO tx_note VALUES ?;
+insertCardPayment: INSERT INTO card_payment VALUES ?;
+
+clearIncomes: DELETE FROM income;
+clearBudgetLimits: DELETE FROM budget_limit;
+clearCategoryRules: DELETE FROM category_rule;
+clearMerchantAliases: DELETE FROM merchant_alias;
+clearTxNotes: DELETE FROM tx_note;
+clearCardPayments: DELETE FROM card_payment;

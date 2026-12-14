@@ -1,0 +1,35 @@
+-- Sürüm 1 → 2: bütçe planlama tabloları ve abonelik deneme süresi.
+ALTER TABLE subscription ADD COLUMN trial_end TEXT;
+
+CREATE TABLE income (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    day INTEGER NOT NULL,
+    active INTEGER NOT NULL,
+    note TEXT NOT NULL
+);
+CREATE TABLE budget_limit (
+    category TEXT NOT NULL PRIMARY KEY,
+    amount INTEGER NOT NULL
+);
+CREATE TABLE category_rule (
+    merchant TEXT NOT NULL PRIMARY KEY,
+    category TEXT NOT NULL
+);
+CREATE TABLE merchant_alias (
+    merchant TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL
+);
+CREATE TABLE tx_note (
+    tx_key TEXT NOT NULL PRIMARY KEY,
+    note TEXT NOT NULL,
+    tags TEXT NOT NULL
+);
+CREATE TABLE card_payment (
+    id TEXT NOT NULL PRIMARY KEY,
+    card_key TEXT NOT NULL,
+    statement_date TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    date TEXT NOT NULL
+);

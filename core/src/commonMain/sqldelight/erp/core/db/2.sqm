@@ -1,0 +1,29 @@
+-- Sürüm 2 → 3: satın alma hedefleri ve kart kesim / son ödeme günleri.
+CREATE TABLE purchase_goal (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    price INTEGER NOT NULL,
+    category TEXT NOT NULL,
+    target_date TEXT,
+    priority TEXT NOT NULL,
+    installments INTEGER NOT NULL,
+    monthly_saving INTEGER,
+    status TEXT NOT NULL,
+    done_date TEXT,
+    paid_amount INTEGER,
+    note TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    position INTEGER NOT NULL
+);
+CREATE TABLE goal_deposit (
+    goal_id TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    PRIMARY KEY (goal_id, seq)
+);
+CREATE TABLE card_cycle (
+    card_key TEXT NOT NULL PRIMARY KEY,
+    cut_day INTEGER NOT NULL,
+    due_day INTEGER NOT NULL
+);

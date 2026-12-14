@@ -1,0 +1,110 @@
+-- Kullanıcının elle girdiği bütçe verileri.
+CREATE TABLE person (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    position INTEGER NOT NULL
+);
+
+CREATE TABLE subscription (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    currency TEXT NOT NULL,
+    cycle TEXT NOT NULL,
+    renewal_anchor TEXT NOT NULL,
+    category TEXT NOT NULL,
+    payment_method TEXT,
+    active INTEGER NOT NULL,
+    match_text TEXT,
+    note TEXT NOT NULL,
+    trial_end TEXT
+);
+
+CREATE TABLE subscription_price (
+    subscription_id TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    PRIMARY KEY (subscription_id, seq),
+    FOREIGN KEY (subscription_id) REFERENCES subscription(id) ON DELETE CASCADE
+);
+
+CREATE TABLE bill (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    type TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    period TEXT NOT NULL,
+    due_date TEXT NOT NULL,
+    paid_date TEXT,
+    paid_by TEXT,
+    split_mode TEXT NOT NULL,
+    consumption REAL,
+    note TEXT NOT NULL
+);
+
+CREATE TABLE bill_participant (
+    bill_id TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    person_id TEXT NOT NULL,
+    value INTEGER NOT NULL,
+    PRIMARY KEY (bill_id, seq),
+    FOREIGN KEY (bill_id) REFERENCES bill(id) ON DELETE CASCADE
+);
+
+CREATE TABLE settlement (
+    id TEXT NOT NULL PRIMARY KEY,
+    from_person TEXT NOT NULL,
+    to_person TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    note TEXT NOT NULL
+);
+
+CREATE TABLE fx_rate (
+    currency TEXT NOT NULL PRIMARY KEY,
+    rate REAL NOT NULL
+);
+
+CREATE TABLE dismissed_suggestion (
+    key TEXT NOT NULL PRIMARY KEY
+);
+
+CREATE TABLE meta (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+allPeople: SELECT * FROM person ORDER BY position;
+allSubscriptions: SELECT * FROM subscription;
+allSubscriptionPrices: SELECT * FROM subscription_price ORDER BY subscription_id, seq;
+allBills: SELECT * FROM bill;
+allBillParticipants: SELECT * FROM bill_participant ORDER BY bill_id, seq;
+allSettlements: SELECT * FROM settlement ORDER BY date;
+allFxRates: SELECT * FROM fx_rate;
+allDismissed: SELECT key FROM dismissed_suggestion;
+
+insertPerson: INSERT INTO person VALUES ?;
+insertSubscription: INSERT INTO subscription VALUES ?;
+insertSubscriptionPrice: INSERT INTO subscription_price VALUES ?;
+insertBill: INSERT INTO bill VALUES ?;
+insertBillParticipant: INSERT INTO bill_participant VALUES ?;
+insertSettlement: INSERT INTO settlement VALUES ?;
+insertFxRate: INSERT INTO fx_rate VALUES ?;
+insertDismissed: INSERT INTO dismissed_suggestion VALUES ?;
+
+clearPeople: DELETE FROM person;
+clearSubscriptions: DELETE FROM subscription;
+clearSubscriptionPrices: DELETE FROM subscription_price;
+clearBills: DELETE FROM bill;
+clearBillParticipants: DELETE FROM bill_participant;
+clearSettlements: DELETE FROM settlement;
+clearFxRates: DELETE FROM fx_rate;
+clearDismissed: DELETE FROM dismissed_suggestion;
+
+getMeta: SELECT value FROM meta WHERE key = ?;
+setMeta: INSERT OR REPLACE INTO meta VALUES (?, ?);
+
+metaWithPrefix: SELECT key, value FROM meta WHERE key LIKE ? || '%';
+deleteMeta: DELETE FROM meta WHERE key = ?;
+allMeta: SELECT key, value FROM meta;
